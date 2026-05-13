@@ -2,29 +2,26 @@ package com.platform.task.service.task;
 
 import com.platform.task.service.enums.TaskStatus;
 import com.platform.task.service.shared.infra.AbstractPersistenceEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
-@Entity(name = "task")
+@Table("task")
 @Getter
 @Setter
 @NoArgsConstructor
 public class Task extends AbstractPersistenceEntity {
-  @Column(name = "name", nullable = false)
+  @Column("name")
   private String name;
 
-  @Column(name = "status", nullable = false)
-  @Enumerated(EnumType.STRING)
+  @Column("status")
   private TaskStatus status;
 
-  @Column(name = "description", nullable = false)
+  @Column("description")
   private String description;
 
-  @Column(name = "priority", nullable = false)
+  @Column("priority")
   private String priority;
 }
