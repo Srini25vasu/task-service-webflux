@@ -3,6 +3,7 @@ package com.platform.task.service.task.impl;
 import com.platform.task.service.task.TaskRepository;
 import com.platform.task.service.task.TaskService;
 import com.platform.task.service.task.dto.TaskDto;
+import com.platform.task.service.task.mapper.TaskMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -15,10 +16,11 @@ import reactor.core.publisher.Mono;
 public class TaskServiceImpl implements TaskService {
 
   private final TaskRepository taskRepository;
+  private final TaskMapper taskMapper;
 
   @Override
   public Mono<TaskDto> createTask(TaskDto taskDto) {
-    return taskRepository.save(taskDto.toEntity()).map(TaskDto::fromEntity);
+    return taskRepository.save(taskMapper.toEntity(taskDto)).map(taskMapper::toDto);
   }
 
   @Override
@@ -38,6 +40,6 @@ public class TaskServiceImpl implements TaskService {
 
   @Override
   public Flux<TaskDto> getAllTasks() {
-    return taskRepository.findAll().map(TaskDto::fromEntity);
+    return taskRepository.findAll().map(taskMapper::toDto);
   }
 }
